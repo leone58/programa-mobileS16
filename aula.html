@@ -1,0 +1,314 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="Aula da Semana 16: Acessibilidade e Usabilidade. Material interativo com exemplos de código e quiz para os alunos." />
+  <title>Semana 16 — Acessibilidade e Usabilidade</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <a class="skip-link" href="#conteudo">Pular para o conteúdo</a>
+
+  <header class="site-header">
+    <div class="container header-inner">
+      <a href="#top" class="brand" aria-label="Início da página">
+        <span class="brand-badge" aria-hidden="true">S16</span>
+        <span class="brand-text">Acessibilidade &amp; Usabilidade</span>
+      </a>
+
+      <button class="nav-toggle" id="navToggle" aria-expanded="false" aria-controls="mainNav">
+        <span class="sr-only">Abrir menu</span>
+        <span class="nav-toggle-bar" aria-hidden="true"></span>
+        <span class="nav-toggle-bar" aria-hidden="true"></span>
+        <span class="nav-toggle-bar" aria-hidden="true"></span>
+      </button>
+
+      <nav class="main-nav" id="mainNav" aria-label="Navegação principal">
+        <ul>
+          <li><a href="#aula-1">Aula 1</a></li>
+          <li><a href="#aula-2">Aula 2</a></li>
+          <li><a href="#aula-3">Aula 3</a></li>
+          <li><a href="#aula-4">Aula 4</a></li>
+          <li><a href="#quiz">Quiz</a></li>
+        </ul>
+        <button class="theme-toggle" id="themeToggle" aria-pressed="false">
+          <span class="theme-toggle-icon" aria-hidden="true">◐</span>
+          <span id="themeLabel">Modo escuro</span>
+        </button>
+      </nav>
+    </div>
+  </header>
+
+  <main id="conteudo">
+    <!-- HERO -->
+    <section class="hero" id="top">
+      <div class="container">
+        <p class="eyebrow">Semana 16 &middot; 150 minutos</p>
+        <h1 class="hero-title text-balance">Acessibilidade e Usabilidade na prática</h1>
+        <p class="hero-lead text-pretty">
+          Nesta aula vamos aprender a construir aplicativos que <strong>todo mundo consegue usar</strong> —
+          inclusive pessoas com deficiência. Veja exemplos de código, teste você mesmo e responda ao quiz no final.
+        </p>
+        <div class="hero-actions">
+          <a class="btn btn-primary" href="#aula-1">Começar a aula</a>
+          <a class="btn btn-ghost" href="#quiz">Ir para o quiz</a>
+        </div>
+
+        <dl class="hero-stats">
+          <div>
+            <dt>4</dt>
+            <dd>aulas nesta semana</dd>
+          </div>
+          <div>
+            <dt>POUR</dt>
+            <dd>os 4 princípios da WCAG</dd>
+          </div>
+          <div>
+            <dt>1 bilhão+</dt>
+            <dd>de pessoas com alguma deficiência no mundo</dd>
+          </div>
+        </dl>
+      </div>
+    </section>
+
+    <div class="container">
+      <!-- AULA 1 -->
+      <section class="lesson" id="aula-1" aria-labelledby="aula-1-title">
+        <div class="lesson-head">
+          <span class="lesson-tag">Aula 1</span>
+          <h2 id="aula-1-title" class="text-balance">Princípios de acessibilidade</h2>
+        </div>
+        <p class="lesson-intro text-pretty">
+          Acessibilidade (a11y) é garantir que qualquer pessoa consiga perceber, entender e usar a nossa interface.
+          A referência mundial é a <strong>WCAG</strong>, organizada em 4 princípios que formam a sigla <strong>POUR</strong>.
+        </p>
+
+        <div class="cards">
+          <article class="card">
+            <h3><span class="card-letter">P</span> Perceptível</h3>
+            <p>A informação precisa poder ser percebida. Ex.: <code>alt</code> em imagens, legendas em vídeos, bom contraste de cores.</p>
+          </article>
+          <article class="card">
+            <h3><span class="card-letter">O</span> Operável</h3>
+            <p>Dá para usar tudo pelo teclado, sem depender do mouse. Foco visível e nada que dependa só de gesto.</p>
+          </article>
+          <article class="card">
+            <h3><span class="card-letter">U</span> Compreensível</h3>
+            <p>Textos claros, comportamento previsível e mensagens de erro que explicam como corrigir.</p>
+          </article>
+          <article class="card">
+            <h3><span class="card-letter">R</span> Robusto</h3>
+            <p>Funciona em diferentes navegadores e com tecnologias assistivas, como leitores de tela.</p>
+          </article>
+        </div>
+
+        <div class="code-console" data-console>
+          <div class="code-console-head">
+            <h3>Exemplo: imagem sem e com texto alternativo</h3>
+            <p class="muted">Edite o HTML e clique em <strong>Executar</strong> para ver o resultado ao vivo.</p>
+          </div>
+          <div class="code-console-grid">
+            <div class="code-pane">
+              <label class="sr-only" for="code-1">Editor de HTML da aula 1</label>
+              <textarea id="code-1" class="code-editor" spellcheck="false" rows="8">
+&lt;!-- Ruim: leitor de tela não sabe o que é a imagem --&gt;
+&lt;img src="/placeholder.svg" width="90"&gt;
+
+&lt;!-- Bom: com texto alternativo descritivo --&gt;
+&lt;img src="/placeholder.svg" width="90" alt="Logotipo da escola"&gt;
+</textarea>
+              <button class="btn btn-primary console-run" type="button">Executar</button>
+            </div>
+            <div class="code-pane">
+              <span class="preview-label">Resultado</span>
+              <iframe class="console-frame" title="Resultado do código da aula 1" sandbox="allow-forms"></iframe>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- AULA 2 -->
+      <section class="lesson" id="aula-2" aria-labelledby="aula-2-title">
+        <div class="lesson-head">
+          <span class="lesson-tag">Aula 2</span>
+          <h2 id="aula-2-title" class="text-balance">Testes de usabilidade</h2>
+        </div>
+        <p class="lesson-intro text-pretty">
+          Usabilidade é o quão <strong>fácil</strong> é usar o produto. Teste de usabilidade é observar uma pessoa real
+          tentando completar uma tarefa — sem ajudar — para descobrir onde ela trava.
+        </p>
+
+        <ul class="checklist">
+          <li>Defina uma <strong>tarefa clara</strong> (ex.: "finalize uma compra").</li>
+          <li>Peça para a pessoa <strong>pensar em voz alta</strong>.</li>
+          <li><strong>Observe e anote</strong>, mas não interfira nem explique.</li>
+          <li>Meça: conseguiu terminar? em quanto tempo? onde errou?</li>
+          <li>Com <strong>5 pessoas</strong> você já encontra a maioria dos problemas.</li>
+        </ul>
+
+        <div class="code-console" data-console>
+          <div class="code-console-head">
+            <h3>Exemplo: um botão que ajuda (ou atrapalha) o usuário</h3>
+            <p class="muted">Compare um botão vago com um botão que diz claramente o que faz.</p>
+          </div>
+          <div class="code-console-grid">
+            <div class="code-pane">
+              <label class="sr-only" for="code-2">Editor de HTML da aula 2</label>
+              <textarea id="code-2" class="code-editor" spellcheck="false" rows="8">
+&lt;!-- Confuso: o usuário não sabe o que vai acontecer --&gt;
+&lt;button&gt;OK&lt;/button&gt;
+
+&lt;!-- Claro: rótulo descreve a ação --&gt;
+&lt;button&gt;Salvar alterações do perfil&lt;/button&gt;
+</textarea>
+              <button class="btn btn-primary console-run" type="button">Executar</button>
+            </div>
+            <div class="code-pane">
+              <span class="preview-label">Resultado</span>
+              <iframe class="console-frame" title="Resultado do código da aula 2" sandbox="allow-forms"></iframe>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- AULA 3 -->
+      <section class="lesson" id="aula-3" aria-labelledby="aula-3-title">
+        <div class="lesson-head">
+          <span class="lesson-tag">Aula 3</span>
+          <h2 id="aula-3-title" class="text-balance">Ferramentas de acessibilidade</h2>
+        </div>
+        <p class="lesson-intro text-pretty">
+          Não precisamos testar tudo no olho. Existem ferramentas que apontam problemas automaticamente
+          e tecnologias que as pessoas usam no dia a dia.
+        </p>
+
+        <div class="cards">
+          <article class="card">
+            <h3>Leitor de tela</h3>
+            <p>Lê a tela em voz alta. Ex.: NVDA, VoiceOver, TalkBack. Depende de HTML bem escrito.</p>
+          </article>
+          <article class="card">
+            <h3>Lighthouse / axe</h3>
+            <p>Auditam a página e dão uma nota de acessibilidade com a lista de erros.</p>
+          </article>
+          <article class="card">
+            <h3>Verificador de contraste</h3>
+            <p>Confere se a cor do texto tem contraste suficiente com o fundo (mínimo 4.5:1).</p>
+          </article>
+          <article class="card">
+            <h3>Navegação por teclado</h3>
+            <p>Só a tecla <kbd>Tab</kbd>: dá para chegar em tudo? O foco está visível?</p>
+          </article>
+        </div>
+
+        <div class="code-console" data-console>
+          <div class="code-console-head">
+            <h3>Exemplo: formulário com <code>label</code> ligado ao campo</h3>
+            <p class="muted">O <code>for</code> do label precisa bater com o <code>id</code> do input. Clique no rótulo e veja o campo receber foco.</p>
+          </div>
+          <div class="code-console-grid">
+            <div class="code-pane">
+              <label class="sr-only" for="code-3">Editor de HTML da aula 3</label>
+              <textarea id="code-3" class="code-editor" spellcheck="false" rows="8">
+&lt;label for="email"&gt;Seu e-mail&lt;/label&gt;
+&lt;input id="email" type="email" placeholder="voce@exemplo.com"&gt;
+
+&lt;p&gt;Clique no texto "Seu e-mail" acima: o campo recebe foco.&lt;/p&gt;
+</textarea>
+              <button class="btn btn-primary console-run" type="button">Executar</button>
+            </div>
+            <div class="code-pane">
+              <span class="preview-label">Resultado</span>
+              <iframe class="console-frame" title="Resultado do código da aula 3" sandbox="allow-forms"></iframe>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- AULA 4 -->
+      <section class="lesson" id="aula-4" aria-labelledby="aula-4-title">
+        <div class="lesson-head">
+          <span class="lesson-tag">Aula 4</span>
+          <h2 id="aula-4-title" class="text-balance">Interface adaptativa</h2>
+        </div>
+        <p class="lesson-intro text-pretty">
+          Interface adaptativa é a que <strong>se ajusta</strong> a cada pessoa e dispositivo: telas grandes ou pequenas,
+          modo claro/escuro, texto maior, preferência por menos animação.
+        </p>
+
+        <ul class="checklist">
+          <li><strong>Responsivo:</strong> o layout muda conforme o tamanho da tela (celular vs. computador).</li>
+          <li><strong>Tema claro/escuro:</strong> respeita a preferência do sistema do usuário.</li>
+          <li><strong>Texto flexível:</strong> usar unidades como <code>rem</code> permite aumentar a fonte sem quebrar tudo.</li>
+          <li><strong>Menos movimento:</strong> respeitar <code>prefers-reduced-motion</code> para quem sente enjoo com animação.</li>
+        </ul>
+
+        <div class="code-console" data-console>
+          <div class="code-console-head">
+            <h3>Exemplo: layout que se adapta ao tamanho da tela</h3>
+            <p class="muted">Passe o mouse para redimensionar a janela e veja os cartões reorganizarem.</p>
+          </div>
+          <div class="code-console-grid">
+            <div class="code-pane">
+              <label class="sr-only" for="code-4">Editor de HTML da aula 4</label>
+              <textarea id="code-4" class="code-editor" spellcheck="false" rows="10">
+&lt;style&gt;
+  .grid { display: grid; gap: 8px;
+          grid-template-columns: repeat(auto-fit, minmax(120px, 1fr)); }
+  .box { background: #4f46e5; color: #fff;
+         padding: 16px; border-radius: 8px; text-align: center; }
+&lt;/style&gt;
+&lt;div class="grid"&gt;
+  &lt;div class="box"&gt;1&lt;/div&gt;
+  &lt;div class="box"&gt;2&lt;/div&gt;
+  &lt;div class="box"&gt;3&lt;/div&gt;
+&lt;/div&gt;
+</textarea>
+              <button class="btn btn-primary console-run" type="button">Executar</button>
+            </div>
+            <div class="code-pane">
+              <span class="preview-label">Resultado</span>
+              <iframe class="console-frame" title="Resultado do código da aula 4" sandbox="allow-forms"></iframe>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- QUIZ -->
+      <section class="quiz" id="quiz" aria-labelledby="quiz-title">
+        <div class="lesson-head">
+          <span class="lesson-tag quiz-tag">Quiz</span>
+          <h2 id="quiz-title" class="text-balance">Teste seus conhecimentos</h2>
+        </div>
+        <p class="lesson-intro text-pretty">
+          Responda às perguntas abaixo. Algumas trazem trechos de código — leia com calma e escolha a melhor opção.
+        </p>
+
+        <form id="quiz-form" novalidate>
+          <!-- perguntas geradas via JS -->
+        </form>
+
+        <div class="quiz-footer">
+          <button class="btn btn-primary" id="quiz-submit" type="button">Ver meu resultado</button>
+          <button class="btn btn-ghost" id="quiz-reset" type="button">Refazer</button>
+        </div>
+
+        <div class="quiz-result" id="quiz-result" role="status" aria-live="polite"></div>
+      </section>
+    </div>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container">
+      <p>Material de apoio — Semana 16: Acessibilidade e Usabilidade.</p>
+      <p class="muted">Construído com HTML, CSS e JavaScript puro.</p>
+    </div>
+  </footer>
+
+  <script src="script.js" defer></script>
+</body>
+</html>
